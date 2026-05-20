@@ -1,0 +1,942 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Карта вашего ИИ-перехода на 30 дней — Анна Райская</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600;700;800&family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400;1,9..144,500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #f4f8fc;
+  --bg-soft: #e8f1fb;
+  --ink: #0a2540;
+  --ink-soft: #3d5878;
+  --ink-muted: #6b8aae;
+  --ink-light: #a4b8d1;
+  --accent: #1e6bd4;
+  --accent-deep: #0d4a9c;
+  --cyan: #38b6ff;
+  --cyan-soft: #c5e6ff;
+  --cyan-bg: #eff7ff;
+  --white: #ffffff;
+  --line: #d9e6f4;
+  --line-soft: #ecf2f9;
+  --highlight: #fff4d6;
+  --warn-bg: #fef4ec;
+  --warn-line: #f5c4a8;
+  --warn: #c45620;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: 'Manrope', system-ui, sans-serif;
+  background: var(--bg);
+  background-image:
+    radial-gradient(ellipse 900px 700px at 90% -5%, rgba(56, 182, 255, 0.08), transparent 60%),
+    radial-gradient(ellipse 800px 600px at 5% 100%, rgba(30, 107, 212, 0.06), transparent 60%);
+  background-attachment: fixed;
+  color: var(--ink);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  font-size: 16px;
+}
+
+.container {
+  max-width: 760px;
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+/* HERO */
+.hero { padding: 80px 0 60px; text-align: center; }
+
+.hero-badge {
+  display: inline-flex; align-items: center; gap: 8px;
+  background: var(--white); border: 1px solid var(--line);
+  border-radius: 100px; padding: 8px 18px;
+  font-size: 12px; font-weight: 600; letter-spacing: 0.1em;
+  text-transform: uppercase; color: var(--ink-soft);
+  margin-bottom: 28px;
+  box-shadow: 0 2px 8px rgba(13, 74, 156, 0.06);
+}
+
+.hero-badge .dot {
+  width: 6px; height: 6px; background: var(--cyan);
+  border-radius: 50%; box-shadow: 0 0 0 4px rgba(56, 182, 255, 0.2);
+}
+
+.hero h1 {
+  font-family: 'Fraunces', serif;
+  font-size: clamp(34px, 5.5vw, 52px);
+  font-weight: 500; line-height: 1.08; letter-spacing: -0.02em;
+  margin-bottom: 20px;
+}
+
+.hero h1 em {
+  font-style: italic; font-weight: 400;
+  background: linear-gradient(135deg, var(--accent) 0%, var(--cyan) 100%);
+  -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.hero-sub {
+  font-size: 18px; line-height: 1.55; color: var(--ink-soft);
+  max-width: 560px; margin: 0 auto;
+}
+
+/* INTRO */
+.intro {
+  background: var(--white); border: 1px solid var(--line);
+  border-radius: 20px; padding: 40px; margin-bottom: 32px;
+  box-shadow: 0 8px 32px rgba(13, 74, 156, 0.04);
+}
+
+.intro-label {
+  display: inline-block;
+  font-size: 11px; font-weight: 700; letter-spacing: 0.18em;
+  text-transform: uppercase; color: var(--accent); margin-bottom: 12px;
+}
+
+.intro h2 {
+  font-family: 'Fraunces', serif; font-size: 30px;
+  font-weight: 500; font-style: italic; color: var(--ink);
+  margin-bottom: 20px; letter-spacing: -0.01em;
+}
+
+.intro p {
+  font-size: 17px; line-height: 1.65; color: var(--ink-soft);
+  margin-bottom: 16px;
+}
+
+.intro p:last-of-type { margin-bottom: 0; }
+.intro p strong { color: var(--ink); font-weight: 700; }
+
+/* TOC */
+.toc {
+  display: grid; grid-template-columns: repeat(4, 1fr);
+  gap: 10px; margin-bottom: 60px;
+}
+
+.toc-item {
+  background: var(--white); border: 1px solid var(--line);
+  border-radius: 14px; padding: 16px 14px;
+  text-decoration: none; color: var(--ink);
+  transition: all 0.15s;
+  display: flex; flex-direction: column; gap: 4px;
+}
+
+.toc-item:hover {
+  border-color: var(--cyan);
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(13, 74, 156, 0.08);
+}
+
+.toc-num {
+  font-family: 'Fraunces', serif; font-size: 22px;
+  font-weight: 600; color: var(--accent); line-height: 1;
+}
+
+.toc-label {
+  font-size: 11px; font-weight: 700; letter-spacing: 0.1em;
+  text-transform: uppercase; color: var(--ink-muted);
+}
+
+.toc-title {
+  font-size: 13px; font-weight: 600; color: var(--ink);
+  line-height: 1.3; margin-top: 2px;
+}
+
+/* WEEK BLOCK */
+.week { margin-bottom: 80px; }
+
+.week-header {
+  display: flex; align-items: baseline; gap: 18px;
+  margin-bottom: 32px; padding-bottom: 20px;
+  border-bottom: 1px solid var(--line);
+}
+
+.week-num {
+  font-family: 'Fraunces', serif;
+  font-size: clamp(48px, 8vw, 72px);
+  font-weight: 600; line-height: 1; letter-spacing: -0.03em;
+  background: linear-gradient(135deg, var(--accent) 0%, var(--cyan) 100%);
+  -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.week-meta { flex: 1; }
+
+.week-label {
+  font-size: 11px; font-weight: 700; letter-spacing: 0.18em;
+  text-transform: uppercase; color: var(--ink-muted);
+  margin-bottom: 4px;
+}
+
+.week-title {
+  font-family: 'Fraunces', serif;
+  font-size: clamp(24px, 4vw, 32px);
+  font-weight: 500; line-height: 1.15; letter-spacing: -0.015em;
+  color: var(--ink);
+}
+
+.week-title em { font-style: italic; color: var(--accent); font-weight: 400; }
+
+.week p {
+  font-size: 17px; line-height: 1.65; color: var(--ink-soft);
+  margin-bottom: 18px;
+}
+
+.week p strong { color: var(--ink); font-weight: 700; }
+
+/* SUBHEADING */
+.sub {
+  font-size: 11px; font-weight: 700; letter-spacing: 0.18em;
+  text-transform: uppercase; color: var(--accent);
+  margin: 36px 0 16px;
+  display: flex; align-items: center; gap: 10px;
+}
+
+.sub::before {
+  content: ''; width: 18px; height: 2px;
+  background: var(--accent); border-radius: 1px;
+}
+
+/* PROMPT BOX */
+.prompt {
+  background: var(--ink);
+  color: #d4e2f0;
+  border-radius: 14px;
+  padding: 24px 26px;
+  margin: 20px 0 28px;
+  font-family: 'Manrope', monospace;
+  font-size: 14.5px;
+  line-height: 1.65;
+  position: relative;
+  border-left: 4px solid var(--cyan);
+}
+
+.prompt-label {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-family: 'Manrope', sans-serif;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--cyan);
+  margin-bottom: 14px;
+}
+
+.prompt-label .tag {
+  background: rgba(56, 182, 255, 0.15);
+  padding: 4px 10px;
+  border-radius: 6px;
+  color: var(--cyan-soft);
+  letter-spacing: 0.12em;
+}
+
+.prompt-text {
+  white-space: pre-wrap;
+  font-weight: 400;
+}
+
+.prompt em {
+  color: var(--cyan-soft);
+  font-style: italic;
+  background: rgba(56, 182, 255, 0.12);
+  padding: 1px 6px;
+  border-radius: 3px;
+  font-size: 0.94em;
+}
+
+.prompt-hint {
+  margin-top: 16px;
+  padding-top: 14px;
+  border-top: 1px dashed rgba(212, 226, 240, 0.2);
+  font-family: 'Fraunces', serif;
+  font-style: italic;
+  font-size: 14px;
+  color: #a4b8d1;
+}
+
+/* STEPS */
+.steps {
+  background: var(--line-soft);
+  border-radius: 14px;
+  padding: 24px 28px;
+  margin: 20px 0;
+}
+
+.steps ol {
+  list-style: none;
+  counter-reset: step;
+  padding: 0;
+}
+
+.steps li {
+  counter-increment: step;
+  position: relative;
+  padding-left: 38px;
+  margin-bottom: 12px;
+  font-size: 16px;
+  line-height: 1.55;
+  color: var(--ink-soft);
+}
+
+.steps li:last-child { margin-bottom: 0; }
+
+.steps li::before {
+  content: counter(step);
+  position: absolute;
+  left: 0; top: -1px;
+  width: 26px; height: 26px;
+  background: var(--accent);
+  color: var(--white);
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-family: 'Fraunces', serif;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+/* QUOTE INLINE */
+.inline-quote {
+  background: var(--white);
+  border: 1px solid var(--line);
+  border-left: 3px solid var(--cyan);
+  border-radius: 12px;
+  padding: 20px 22px;
+  margin: 24px 0;
+}
+
+.inline-quote p {
+  font-family: 'Fraunces', serif;
+  font-size: 16px;
+  font-style: italic;
+  color: var(--ink);
+  margin-bottom: 10px;
+  line-height: 1.55;
+}
+
+.inline-quote p::before { content: '«'; color: var(--accent); }
+.inline-quote p::after { content: '»'; color: var(--accent); }
+
+.inline-quote-attr {
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--ink-muted);
+}
+
+/* WARNING (точка фрустрации) */
+.warn {
+  background: var(--warn-bg);
+  border: 1px solid var(--warn-line);
+  border-radius: 14px;
+  padding: 22px 24px;
+  margin: 24px 0;
+  position: relative;
+}
+
+.warn-label {
+  font-size: 11px; font-weight: 700; letter-spacing: 0.18em;
+  text-transform: uppercase; color: var(--warn);
+  margin-bottom: 10px;
+  display: flex; align-items: center; gap: 8px;
+}
+
+.warn-label::before { content: '⚠'; font-size: 14px; }
+
+.warn p {
+  font-size: 15px;
+  line-height: 1.6;
+  color: var(--ink);
+  margin-bottom: 8px;
+}
+
+.warn p:last-child { margin-bottom: 0; }
+.warn p strong { color: var(--warn); }
+
+/* HIGHLIGHT */
+.highlight {
+  background: linear-gradient(180deg, transparent 65%, var(--highlight) 65%);
+  padding: 0 2px;
+  font-weight: 600;
+}
+
+/* RESULT BOX */
+.result-box {
+  background: linear-gradient(135deg, var(--cyan-bg) 0%, var(--bg-soft) 100%);
+  border: 1px solid var(--cyan-soft);
+  border-radius: 16px;
+  padding: 24px 28px;
+  margin: 28px 0;
+}
+
+.result-box h3 {
+  font-family: 'Fraunces', serif;
+  font-size: 18px;
+  font-weight: 600;
+  color: var(--ink);
+  margin-bottom: 10px;
+}
+
+.result-box p {
+  font-size: 15px;
+  line-height: 1.6;
+  color: var(--ink-soft);
+  margin-bottom: 0;
+}
+
+/* OUTRO */
+.outro {
+  background: var(--white); border: 1px solid var(--line);
+  border-radius: 20px; padding: 40px;
+  margin-top: 40px; margin-bottom: 32px;
+  box-shadow: 0 8px 32px rgba(13, 74, 156, 0.04);
+}
+
+.outro-label {
+  display: inline-block;
+  font-size: 11px; font-weight: 700; letter-spacing: 0.18em;
+  text-transform: uppercase; color: var(--accent); margin-bottom: 12px;
+}
+
+.outro h2 {
+  font-family: 'Fraunces', serif;
+  font-size: clamp(28px, 4vw, 36px);
+  font-weight: 500; font-style: italic; color: var(--ink);
+  margin-bottom: 24px; letter-spacing: -0.015em;
+}
+
+.outro p {
+  font-size: 16px; line-height: 1.65; color: var(--ink-soft);
+  margin-bottom: 14px;
+}
+
+.outro p strong { color: var(--ink); font-weight: 700; }
+
+.signature {
+  margin-top: 36px;
+  padding-top: 24px;
+  border-top: 1px dashed var(--line);
+}
+
+.signature-text {
+  font-family: 'Fraunces', serif;
+  font-size: 16px;
+  font-style: italic;
+  color: var(--ink-soft);
+  line-height: 1.6;
+  margin-bottom: 4px;
+}
+
+.signature-name {
+  font-family: 'Fraunces', serif;
+  font-size: 20px;
+  font-weight: 600;
+  font-style: italic;
+  color: var(--ink);
+  margin-top: 12px;
+}
+
+.footer {
+  text-align: center;
+  padding: 32px 0 60px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--ink-light);
+}
+
+.footer strong { color: var(--accent); font-weight: 800; }
+
+@media (max-width: 640px) {
+  .container { padding: 0 18px; }
+  .hero { padding: 56px 0 40px; }
+  .intro, .outro { padding: 28px 22px; border-radius: 16px; }
+  .toc { grid-template-columns: repeat(2, 1fr); }
+  .week p { font-size: 16px; }
+  .prompt { padding: 20px 22px; font-size: 13.5px; }
+  .steps { padding: 20px 22px; }
+  .steps li { font-size: 15px; padding-left: 34px; }
+  .inline-quote { padding: 16px 18px; }
+  .inline-quote p { font-size: 15px; }
+  .warn { padding: 18px 20px; }
+  .week-header { gap: 12px; }
+}
+</style>
+</head>
+<body>
+
+<div class="container">
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-badge">
+    <span class="dot"></span>
+    Бонус участникам мастер-класса
+  </div>
+
+  <h1>Карта вашего <em>ИИ-перехода</em> на&nbsp;30 дней</h1>
+
+  <p class="hero-sub">Что собирать после мастер-класса — пошагово, по неделям, с реальными промптами и историями моих учеников.</p>
+</section>
+
+
+<!-- INTRO -->
+<section class="intro">
+  <div class="intro-label">Прежде чем начать</div>
+
+  <h2>Здравствуйте!</h2>
+
+  <p>Если вы открыли эту карту — значит, мастер-класс уже позади, и у вас на руках первый рабочий сервис. Поздравляю — это самое главное. Самый сложный шаг — первый. И вы его сделали.</p>
+
+  <p>Теперь начинается то, ради чего вообще всё затевалось: <strong>превратить разовый успех в навык, который меняет работу системно.</strong> Этот переход обычно занимает месяц. Я разложила его по неделям — с задачами, с реальными промптами, с историями людей, которые проходят этот же путь прямо сейчас.</p>
+
+  <p>Карта работает для любой профессии. Промпты — это шаблоны. Подставляете свой контекст, и они начинают работать под вас. <strong>Но честно предупреждаю</strong>: чем глубже идёте, тем больше каждый шаг требует уже не «волшебной фразы», а понимания, как устроена система. К четвёртой неделе это становится очевидным.</p>
+
+  <p>И ещё одна важная мысль, без которой эта карта не имеет смысла.</p>
+
+  <div class="inline-quote">
+    <p>Купленный курс Skillbox, мягко говоря, не сильно в этом помог. Возникла острая необходимость прокачать навыки в AI.</p>
+    <div class="inline-quote-attr">— Дмитрий, программист, 54 года, мой ученик</div>
+  </div>
+
+  <p>Дмитрий — программист с 26-летним стажем. У него за плечами уже куплены курсы, попытки самообучения, эксперименты. И он всё равно пришёл за тем, чтобы «прокачать навыки». Потому что разница между «прочитать про ИИ-агента» и «уметь его собрать так, чтобы он работал стабильно» — это пропасть, которую самостоятельно одолеть очень сложно.</p>
+
+  <p>Не пугайтесь — на ближайшие 3 недели у вас будет всё, чтобы двигаться самим. Поехали.</p>
+</section>
+
+
+<!-- TOC -->
+<nav class="toc">
+  <a href="#week1" class="toc-item">
+    <div class="toc-num">01</div>
+    <div class="toc-label">Неделя 1</div>
+    <div class="toc-title">Закрепление навыка</div>
+  </a>
+  <a href="#week2" class="toc-item">
+    <div class="toc-num">02</div>
+    <div class="toc-label">Неделя 2</div>
+    <div class="toc-title">Внедрение в работу</div>
+  </a>
+  <a href="#week3" class="toc-item">
+    <div class="toc-num">03</div>
+    <div class="toc-label">Неделя 3</div>
+    <div class="toc-title">Своя база знаний</div>
+  </a>
+  <a href="#week4" class="toc-item">
+    <div class="toc-num">04</div>
+    <div class="toc-label">Неделя 4</div>
+    <div class="toc-title">Развитие и монетизация</div>
+  </a>
+</nav>
+
+
+<!-- WEEK 1 -->
+<section class="week" id="week1">
+  <div class="week-header">
+    <div class="week-num">01</div>
+    <div class="week-meta">
+      <div class="week-label">Неделя первая</div>
+      <h2 class="week-title">Закрепите навык, пока он <em>горячий</em></h2>
+    </div>
+  </div>
+
+  <p>Самая частая ошибка после мастер-класса — отложить «на следующие выходные». А там работа, дела, и навык уходит. Возвращаетесь через две недели и думаете: <em>«А как это вообще делалось?»</em></p>
+
+  <p>Первая неделя — про то, чтобы <strong>повторить опыт, пока он ещё свежий.</strong> Собрать ещё один сервис. Простой, но свой. Самостоятельно. Это и есть момент, когда навык переходит из «я видел, как делается» в «я умею».</p>
+
+  <div class="inline-quote">
+    <p>Я не верила, что так можно. Думала, обязательно надо где-то учиться сначала. А потом просто села и собрала. И всё заработало. Я никакой не айтишник, я менеджер маркетплейса.</p>
+    <div class="inline-quote-attr">— Юлия Сорокина, 48 лет, моя ученица</div>
+  </div>
+
+  <div class="sub">Задача недели</div>
+  <p>Собрать второй ИИ-сервис — для маленькой задачи из вашей работы. Что-то, что отнимает 10–20 минут каждый день.</p>
+
+  <div class="sub">Промпт для базового сервиса</div>
+
+  <div class="prompt">
+    <span class="prompt-label">
+      <span>Промпт · уровень: новичок</span>
+      <span class="tag">Неделя 1</span>
+    </span>
+<span class="prompt-text">Контекст:
+Я работаю <em>[ваша профессия]</em> и регулярно выполняю задачу:
+«<em>[опишите задачу одним предложением — что делаете, для кого, как часто]</em>».
+
+Сейчас я делаю эту задачу вручную, и она занимает примерно <em>[минут/часов]</em>. Повторяется <em>[сколько раз в неделю]</em>.
+
+Что нужно собрать:
+Веб-сервис, который автоматизирует эту задачу.
+
+Входные данные сервиса:
+— <em>[что пользователь загружает или вводит: текст, файл, ссылку, форма с полями]</em>
+— <em>[дополнительные параметры, если нужны]</em>
+
+Что должен делать сервис:
+1. <em>[первое действие — например, «прочитать загруженный документ»]</em>
+2. <em>[второе действие — например, «выделить ключевые пункты по моим критериям»]</em>
+3. <em>[третье действие — например, «оформить результат в удобном виде»]</em>
+
+Что должно получаться на выходе:
+<em>[конкретный результат — текст, таблица, список, готовый документ]</em>.
+
+Интерфейс:
+Минималистичный. Поле ввода, кнопка получения результата, понятный вывод. Без сложных настроек.
+
+Ограничения:
+Если данные на входе некорректны — пусть сервис вежливо подскажет, что не так.</span>
+    <div class="prompt-hint">Это база. Чем точнее вы опишете «что должен делать» — тем меньше итераций потом. Не бойтесь дать слишком много контекста: ИИ лучше справится, когда у него есть детали.</div>
+  </div>
+
+  <div class="sub">Шаги на неделю</div>
+  <div class="steps">
+    <ol>
+      <li>Выберите одну маленькую повторяющуюся задачу. Не «автоматизировать всё». Одно действие.</li>
+      <li>Запишите её в одно предложение. Если не получается — это знак, что задача нечёткая. Переформулируйте.</li>
+      <li>Возьмите промпт выше, заполните плейсхолдеры. Подробно, не экономьте на деталях.</li>
+      <li>Соберите сервис. Если что-то идёт не так — переформулируйте запрос. Первые несколько попыток всегда так.</li>
+      <li>Используйте сервис в работе три раза за неделю. Каждый раз отмечайте: что хочется улучшить?</li>
+      <li>В конце недели внесите эти улучшения — теми же словами, естественной речью.</li>
+    </ol>
+  </div>
+
+  <div class="result-box">
+    <h3>К концу первой недели</h3>
+    <p>У вас два рабочих ИИ-сервиса: один с мастер-класса, второй собран самостоятельно. Навык закреплён. Это и есть точка, в которой возврата назад уже не будет.</p>
+  </div>
+</section>
+
+
+<!-- WEEK 2 -->
+<section class="week" id="week2">
+  <div class="week-header">
+    <div class="week-num">02</div>
+    <div class="week-meta">
+      <div class="week-label">Неделя вторая</div>
+      <h2 class="week-title">Возьмитесь за свою <em>главную боль</em></h2>
+    </div>
+  </div>
+
+  <p>На второй неделе уровень повышается. До этого вы собирали сервисы «для тренировки». Теперь надо перейти к <strong>главной боли вашей работы</strong> — той, что отнимает больше всего времени каждую неделю.</p>
+
+  <p>У моих учеников эти боли очень разные. И по ним хорошо видно, что «универсального решения» не существует — у каждой профессии своя многошаговая задача с подвохами.</p>
+
+  <div class="inline-quote">
+    <p>Заявки (хотелки) на наши работы поступают в неформализованном виде по электронной почте. Специально обученный человек тратит кучу времени на обработку заявок, уточнение ТЗ и выдачу КП. Это вот прямо то, куда нужна нейросеть. Обработать, составить КП и дожимать.</p>
+    <div class="inline-quote-attr">— Андрей, исп. директор IT-интегратора</div>
+  </div>
+
+  <div class="inline-quote">
+    <p>Хочу автоматизировать отбор потенциальных закупок и заполнение данных в CRM, чтобы мой просчётчик не мудохался с рутиной. Тендерный агрегатор поддерживает API, CRM — экспорт/импорт excel, csv, rss, html. Прикольно и формировать письма поставщикам, если алгоритм определит, что ТЗ подходит.</p>
+    <div class="inline-quote-attr">— Артём, госзакупки в медицине</div>
+  </div>
+
+  <p>Запросы у Артёма и Андрея — это уже <strong>не один сервис, а связка из нескольких</strong>. Получить письмо → распознать вложение → понять, по теме оно или нет → найти позиции в прайсе → собрать КП → отправить ответ. На второй неделе нужно начинать видеть свою главную задачу именно так — как цепочку шагов.</p>
+
+  <div class="sub">Задача недели</div>
+  <p>Собрать ИИ-сервис под главную ежедневную задачу. Не «упрощённый», а максимально близкий к реальной работе — со всеми вашими критериями, требованиями, спецификой.</p>
+
+  <div class="sub">Промпт для рабочей задачи</div>
+
+  <div class="prompt">
+    <span class="prompt-label">
+      <span>Промпт · уровень: уверенный</span>
+      <span class="tag">Неделя 2</span>
+    </span>
+<span class="prompt-text">Профессиональный контекст:
+Я <em>[ваша профессия, сфера, сколько лет в ней]</em>.
+
+Главная задача, отнимающая больше всего времени:
+«<em>[опишите задачу детально — что делаете, в какой последовательности, какие документы используете, кого вовлекаете]</em>».
+
+Сколько времени уходит сейчас:
+<em>[часов в неделю]</em>.
+
+Что я уже использую в работе:
+— Документы и шаблоны: <em>[перечислите]</em>
+— Правила и стандарты: <em>[ваши критерии — например, «договор должен соответствовать ФЗ-44», или «отчёт должен быть по форме компании X»]</em>
+— Системы, в которых работаю: <em>[CRM, 1С, Excel, Notion — что есть]</em>
+
+Что должно быть в сервисе:
+
+Шаг 1 — приём данных.
+Пользователь загружает <em>[типы файлов]</em> или вводит данные через форму с полями: <em>[перечислите поля]</em>.
+
+Шаг 2 — обработка.
+Сервис должен:
+— <em>[первое действие — например, «прочитать документ и извлечь параметры X, Y, Z»]</em>
+— <em>[второе — например, «сверить параметры с моими критериями»]</em>
+— <em>[третье — например, «определить, какие пункты требуют моего вмешательства»]</em>
+
+Шаг 3 — выдача результата.
+На выходе: <em>[готовый документ / таблица с выводами / отчёт с рекомендациями]</em>.
+Формат: <em>[Word, PDF, Google Sheets, просто веб-страница]</em>.
+
+Обработка нестандартных случаев:
+Если входные данные не подходят под критерии — сервис должен честно сообщить «не могу обработать, причина такая» и НЕ выдумывать ответ.
+
+Интерфейс:
+Простой, без лишних настроек. Сразу видно, что куда вводить и где смотреть результат.</span>
+    <div class="prompt-hint">Этот промпт — другого уровня. Чем больше деталей в «правилах и стандартах», тем меньше потом ручной доработки. Если вы не можете точно сформулировать свои критерии — это, скорее всего, главное узкое место.</div>
+  </div>
+
+  <div class="sub">Шаги на неделю</div>
+  <div class="steps">
+    <ol>
+      <li>Найдите главную «дыру времени». Не «маленькую» — главную. Ту, что съедает максимум часов в неделю.</li>
+      <li>Соберите все «исходники» в одну папку: шаблоны, правила, образцы хорошей работы, частые исключения.</li>
+      <li>Сформулируйте свои критерии. Это, возможно, самая сложная часть — но без неё не получится.</li>
+      <li>Используйте промпт выше. Не экономьте на деталях.</li>
+      <li>Соберите сервис. Протестируйте на трёх реальных кейсах из своей работы.</li>
+      <li>Засеките время. Сколько занимает та же задача с новым сервисом? Запишите цифру — она пригодится дальше.</li>
+    </ol>
+  </div>
+
+  <div class="inline-quote">
+    <p>Я собрала генератор ответов на отзывы для коллег на маркетплейсе. Они третий день не могут оторваться. А я при этом не из IT — я просто описала, что мне нужно. Потом прикрутила RAG, чтобы отвечать по конкретным товарам, и тут уже без подсказок не справилась бы.</p>
+    <div class="inline-quote-attr">— Юлия Сорокина, моя ученица</div>
+  </div>
+
+  <p>Обратите внимание на финал цитаты Юлии — она сама себя поймала на границе между «базой» и тем, что начинается дальше. Это очень типичный момент. Мы как раз туда и идём.</p>
+
+  <div class="result-box">
+    <h3>К концу второй недели</h3>
+    <p>У вас сервис под главную рабочую боль. И измеримая экономия времени — конкретные часы в неделю, которые он возвращает.</p>
+  </div>
+</section>
+
+
+<!-- WEEK 3 -->
+<section class="week" id="week3">
+  <div class="week-header">
+    <div class="week-num">03</div>
+    <div class="week-meta">
+      <div class="week-label">Неделя третья</div>
+      <h2 class="week-title">Сделайте сервис <em>умнее</em>: ваша база знаний</h2>
+    </div>
+  </div>
+
+  <p>На этой неделе мы выходим из базы. До сих пор ваши сервисы работали с тем, что вы загружаете прямо сейчас. На третьей неделе мы добавляем им <strong>память</strong> — собственную базу знаний, благодаря которой сервис начинает отвечать не «вообще», а именно как вы.</p>
+
+  <p>Технически это называется <strong>RAG</strong> — Retrieval Augmented Generation. Название можно не запоминать. Важно понимать суть: сервис подключается к вашему хранилищу — документам, наработкам, переписке — и при ответе сначала ищет нужное там, и только потом отвечает.</p>
+
+  <p>Звучит просто. Но именно здесь начинается реальный инженерный участок. И вот честный пример того, как это выглядит у моих учеников.</p>
+
+  <div class="inline-quote">
+    <p>У меня 1016 папок с записями зум-консультаций продолжительностью в среднем 1 час каждая. Claude оценил время на создание RAG из них: 127–212 дней непрерывной работы. Можно арендовать GPU-сервер, ускорит процесс до 102 часов — обойдётся около 150 долларов. Главная боль системы: там дискуссии, и далеко не все озвученные мнения верны. Бот будет на голубом глазу выдавать всё, что есть, а я буду офигевать, пытаясь вспомнить, когда я такой бред говорила.</p>
+    <div class="inline-quote-attr">— Александра Санина, бизнес-консультант, преподаватель СПбГУ, моя ученица</div>
+  </div>
+
+  <p>Александра — преподаватель СПбГУ по менеджменту, активно использует ИИ давно. И вы видите, какие <strong>конкретные технические вопросы</strong> у неё возникают на этом этапе: разделение спикеров в записях, фильтрация неверных мнений из её же собственных дискуссий, GPU-серверы, временные оценки. Это уже не «попроси ИИ что-то сделать». Это инженерия.</p>
+
+  <div class="sub">Задача недели</div>
+  <p>Подключить к вашему сервису базу знаний. Чтобы он начал учитывать ваши наработки, ваш стиль, ваши стандарты.</p>
+
+  <div class="sub">Промпт для подключения базы</div>
+
+  <div class="prompt">
+    <span class="prompt-label">
+      <span>Промпт · уровень: продвинутый</span>
+      <span class="tag">Неделя 3</span>
+    </span>
+<span class="prompt-text">У меня есть собранный ИИ-сервис для задачи: <em>[название]</em>.
+
+Я хочу добавить ему память — собственную базу знаний, чтобы ответы стали точнее.
+
+Что я хочу загружать в базу:
+— <em>[тип документов 1 — например, «мои типовые договоры за последние 3 года»]</em>
+— <em>[тип документов 2 — например, «методички и регламенты компании»]</em>
+— <em>[тип документов 3 — например, «удачные ответы клиентам и примеры хорошей работы»]</em>
+
+Объём — примерно <em>[количество]</em> документов, <em>[общий размер]</em>.
+
+Архитектура, которую я хочу:
+1. Загрузка документов через интерфейс — поддержка PDF, DOCX, XLSX, TXT.
+2. Автоматическая разбивка документов на смысловые блоки (чанки).
+3. Векторизация — пусть подберёт подходящую модель эмбеддингов, желательно с поддержкой русского языка.
+4. Хранение в векторной базе данных — рассмотри варианты Pinecone, Qdrant, pgvector. Объясни, что подойдёт под мой объём.
+5. При запросе к сервису — сначала поиск релевантных фрагментов в базе, потом ответ.
+
+Критически важно:
+Сервис должен указывать, из какого документа взята информация. Если в базе нет нужного — честно сообщать, а не выдумывать.
+
+Обновление базы:
+Возможность добавлять новые документы и удалять старые — без переразбора всей базы.
+
+Дополнительно — учти:
+— Защита данных в базе (доступ только мне)
+— Логирование запросов (что искал, что нашёл, на каком документе основан ответ)</span>
+    <div class="prompt-hint">Этот промпт — это уже инженерное задание. ИИ соберёт по нему что-то рабочее, но будут нюансы: выбор векторной базы под объём, настройка чанков под язык, борьба с галлюцинациями. Каждый из них — отдельная тема.</div>
+  </div>
+
+  <div class="warn">
+    <div class="warn-label">Здесь многие застревают</div>
+    <p>RAG — это первое место, где «промпта недостаточно». Промпт выше даст работающий каркас. Но <strong>довести сервис до состояния, когда он не галлюцинирует и стабильно работает</strong> — это уже не вопрос формулировок. Это вопрос понимания, как устроена векторная база, как настраивать поиск, как тестировать качество ответов.</p>
+    <p>Если на этой неделе вы поймёте, что <strong>хочется глубже разобраться, а не методом тыка</strong> — это нормальный сигнал. Это значит, вы переросли уровень базы.</p>
+  </div>
+
+  <div class="inline-quote">
+    <p>Прайс содержит 165 позиций, по каждой 5 видов услуг и куча вариантов их комплексирования. Прайс внесли в Pinecone Vector Store, так как запросы к прайсу не структурированы и могут быть практически любыми. Парсер не работает под VPN. ChatGPT просит скачать и парсить Excel — но на табличке в 50 Мб почему-то грустит.</p>
+    <div class="inline-quote-attr">— Андрей, исп. директор IT-интегратора</div>
+  </div>
+
+  <p>Цитата Андрея — это типичный набор инженерных проблем третьей недели. Pinecone Vector Store, парсеры, VPN, проблемы с большими файлами. Каждая из этих проблем имеет решение, но решение нужно <strong>знать, а не угадывать</strong>.</p>
+
+  <div class="result-box">
+    <h3>К концу третьей недели</h3>
+    <p>У вас умный сервис, который работает с вашей базой. Это уже не помощник, а инструмент. Но вы видите, что дальше идти «по интуиции» становится всё сложнее.</p>
+  </div>
+</section>
+
+
+<!-- WEEK 4 -->
+<section class="week" id="week4">
+  <div class="week-header">
+    <div class="week-num">04</div>
+    <div class="week-meta">
+      <div class="week-label">Неделя четвёртая</div>
+      <h2 class="week-title">Превратите навык <em>в актив</em></h2>
+    </div>
+  </div>
+
+  <p>Четвёртая неделя — это перелом. До сих пор вы строили инструменты для себя. На четвёртой неделе появляется вопрос, который меняет всё: <strong>а что, если этот навык — не только про экономию времени, но и про доход?</strong></p>
+
+  <p>Те, кто сейчас умеют собирать ИИ-сервисы, уже зарабатывают на этом. Не «в будущем» — прямо сейчас. Простой сервис под нишу — от 30 до 100 тысяч рублей за проект. Подписочные модели для b2b — от 5 тысяч в месяц с клиента. Внедрения в чужие бизнесы — от 200 тысяч. <span class="highlight">Тех, кто реально умеет — единицы. А спрос растёт каждый месяц.</span></p>
+
+  <div class="inline-quote">
+    <p>Моя боль — это то, что я завяз в рутине и упускаю возможность резкого прорыва, которую ИИ даёт. Я реально могу миллионером стать. Или напротив — потерять через 3–5 лет бизнес и пойти в найм, если я не успею реализовать всё.</p>
+    <div class="inline-quote-attr">— Артём, мой ученик</div>
+  </div>
+
+  <p>Эту фразу Артём сказал мне, когда увидел, как быстро рынок ИИ-сервисов формируется. Это та самая <strong>развилка</strong>, на которой сейчас находятся очень многие.</p>
+
+  <div class="sub">Три направления для размышлений</div>
+
+  <p><strong>1. Продать одному клиенту.</strong> У вас наверняка есть знакомые с той же болью, которую вы только что закрыли своим сервисом. Соберите им такой же — за деньги. Первый клиент почти всегда рядом.</p>
+
+  <p><strong>2. Сделать продукт по подписке.</strong> Если ваш сервис закрывает массовую боль — упакуйте его как SaaS. Не разовая продажа, а 2–5 тысяч в месяц с каждого пользователя.</p>
+
+  <p><strong>3. Внедрение в бизнес.</strong> Самый дорогой вариант — построить ИИ-инфраструктуру под компанию. Здесь чеки начинаются от 200 тысяч за проект. И именно здесь больше всего спроса.</p>
+
+  <div class="inline-quote">
+    <p>Основная проблема в моём бизнесе — низкая производительность администраторов и их частая сменяемость. Нужно создать ИИ-продавца, чтобы не зависеть от увольнения сотрудников. И заодно расторгнуть договор с юристом. Юрист-фрилансер просит 25 тысяч за один документ, юридическая компания — 180 тысяч. А я хочу сделать сама.</p>
+    <div class="inline-quote-attr">— Marina Lipatnikova, руководитель НКО, моя ученица</div>
+  </div>
+
+  <p>Marina — образцовый клиент тех, кто умеет делать ИИ-сервисы. <strong>Готова платить 25, 50, 180 тысяч</strong> — но за рабочее решение. Таких людей сейчас тысячи, и каждый из них ищет проводника.</p>
+
+  <div class="sub">Промпт для упаковки в продукт</div>
+
+  <div class="prompt">
+    <span class="prompt-label">
+      <span>Промпт · уровень: продакт</span>
+      <span class="tag">Неделя 4</span>
+    </span>
+<span class="prompt-text">У меня есть рабочий ИИ-сервис, который решает задачу:
+«<em>[опишите задачу]</em>».
+
+Я хочу превратить его в продукт для продажи.
+
+Целевая аудитория:
+<em>[например: «юристы малого и среднего бизнеса», «маркетологи в онлайн-школах», «риэлторы в крупных городах»]</em>.
+
+Что нужно доработать:
+
+1. Многопользовательский режим.
+Каждый пользователь — со своим аккаунтом, своими загруженными данными, изолированной базой знаний. Никаких пересечений между клиентами.
+
+2. Регистрация и авторизация.
+Email + пароль, плюс возможность входа через Google/Telegram. Подтверждение email при регистрации.
+
+3. Тарифы и подписки.
+— Бесплатный пробный период: <em>[N дней]</em>
+— Тариф 1: <em>[название, цена, что входит]</em>
+— Тариф 2: <em>[название, цена, что входит]</em>
+Подключение оплаты через <em>[ЮKassa, Stripe, Prodamus — что подходит для России]</em>.
+
+4. Лимиты использования.
+Каждый тариф — со своими лимитами на количество запросов в месяц. Чёткое информирование пользователя об остатке.
+
+5. Безопасность данных.
+Шифрование данных пользователей. Соответствие требованиям 152-ФЗ о персональных данных.
+
+6. Интерфейс.
+Лендинг с описанием сервиса, отзывами, ценами. Личный кабинет с балансом и историей запросов.
+
+7. Поддержка.
+Простая форма обратной связи. Логирование всех ошибок для разбора.
+
+Дополнительно опиши:
+— Архитектура сервера (хостинг, базы данных, бэкап)
+— Что нужно учесть с точки зрения масштабирования (если придёт 1000 пользователей одновременно)
+— Юридические аспекты (оферта, политика конфиденциальности)</span>
+    <div class="prompt-hint">На этом этапе уже нельзя действовать «по интуиции». Платёжная интеграция, защита данных, масштабирование — это не «опиши словами и заработает». Это инженерные решения, в которых ошибка стоит репутации, денег, или штрафа от Роскомнадзора.</div>
+  </div>
+
+  <div class="warn">
+    <div class="warn-label">Здесь заканчивается база</div>
+    <p>Всё, что было с первой по третью неделю — это база, которую <strong>можно освоить самостоятельно</strong>, если идти по этой карте.</p>
+    <p>Четвёртая неделя — это уже другой уровень. Здесь нужно понимание системы. Как защитить данные пользователей. Как настроить оплаты так, чтобы не нарушить закон. Как сделать так, чтобы сервис не сломался при 100 одновременных пользователях. Что делать, когда ИИ выдал клиенту неправильный ответ — кто отвечает.</p>
+    <p>Многие на этом этапе понимают: <strong>либо потерять полгода на самообучение методом проб и ошибок, либо найти проводника, который сократит этот путь до пары недель.</strong></p>
+  </div>
+
+  <div class="inline-quote">
+    <p>В перспективе не хочется привязываться ни к одной экосистеме. Две хороших видеокарты — на одной голосовая модель, на другой Qwen, и туда ходит OpenClaw. Однозначно надо иметь свой сервер с postgresql/pgvector в кладовке, потому что доверять свой «второй мозг» любому облаку — самоубийство.</p>
+    <div class="inline-quote-attr">— Константин, CTO, мой ученик</div>
+  </div>
+
+  <p>Константин — CTO с большим опытом. И даже он на четвёртой неделе видит для себя пространство для роста. Тем более — на этом уровне есть, к чему расти, всем остальным.</p>
+
+  <div class="result-box">
+    <h3>К концу четвёртой недели</h3>
+    <p>У вас навык, который работает не только на экономию времени, но и потенциально на доход. Понимание трёх направлений монетизации. И трезвая оценка — где вы сейчас, и куда хотите двигаться дальше.</p>
+  </div>
+</section>
+
+
+<!-- OUTRO -->
+<section class="outro">
+  <div class="outro-label">Итог</div>
+  <h2>Что у вас будет через 30 дней</h2>
+
+  <p>Если вы пройдёте всю карту последовательно — за месяц у вас будет:</p>
+
+  <p><strong>Три-четыре рабочих ИИ-сервиса</strong> — для разных задач. Не «попробовал и забыл», а инструменты, которыми вы реально пользуетесь каждый день.</p>
+
+  <p><strong>Сэкономленные часы</strong> — конкретные, измеримые. Те, что раньше уходили на рутину, теперь возвращаются вам.</p>
+
+  <p><strong>Понимание уровня</strong> — где вы сейчас, что освоили, что ещё впереди. Чёткая карта собственного роста.</p>
+
+  <p><strong>Возможно — первый клиент.</strong> Кто-то к концу месяца уже продаёт свои сервисы. У других этот этап впереди — и это тоже нормально.</p>
+
+  <p>И главное — у вас будет <strong>навык, который через год будет цениться в разы выше, чем сейчас.</strong> Рынок ИИ-сервисов только формируется. Те, кто заходит сейчас, заходят на стадии «это новинка». А не на стадии «почему ты до сих пор это не умеешь».</p>
+
+  <div class="signature">
+    <div class="signature-text">Желаю вам пройти этот месяц с азартом.</div>
+    <div class="signature-text">Возвращайтесь к карте каждую неделю — она построена так, чтобы быть рабочим документом, а не разовым чтением.</div>
+    <div class="signature-text">С любовью,</div>
+    <div class="signature-name">— Анна Райская</div>
+  </div>
+</section>
+
+
+<!-- FOOTER -->
+<div class="footer">
+  Бонус участникам мастер-класса · <strong>Анна Райская</strong> · 2026
+</div>
+
+</div>
+
+</body>
+</html>
